@@ -726,6 +726,7 @@ def qemu_main(qconf):
 
         # set up package manager and install make
         if 'ubuntu' in qconf.cloud_image or 'debian' in qconf.cloud_image:
+            p.cmd("sed -i 's|http://ports.ubuntu.com|https://ports.ubuntu.com|g' /etc/apt/sources.list")
             p.cmd(f'apt update -y')
             p.cmd(f'apt install -y make zip unzip')
         elif 'fedora' in qconf.cloud_image:
